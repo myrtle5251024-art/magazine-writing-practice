@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>高中英文短文寫作 AI 智慧批改系統</title>
+  <script>
+    // =========================================================================
+    // 【只要改這一行！】請把 Apps Script 部署後的 /exec 網址貼在下方雙引號內
+    // 此網址不含您的 API Key，可以安心上傳到公開的 GitHub！
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwy-pks5g1sqyot9ofYIi5PFVB2c56mEOVTGwxycvpJeteZBflMt13e5dFZ9AXCpR6U/exec";
+  </script>
   <style>
     :root {
       --primary: #1e40af;
@@ -114,7 +121,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 16px; /* 防止 iPhone 點擊輸入框自動放大 */
+      font-size: 16px;
       font-family: inherit;
       background: #fff;
     }
@@ -382,12 +389,6 @@
 </main>
 
 <script>
-  // =========================================================================
-  // 【只要改這一行！】請把 Google Apps Script 部署後的 /exec 網址貼在引號內
-  // 此網址不含您的 API Key，可以安心上傳到公開的 GitHub！
-  // =========================================================================
-  const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwy-pks5g1sqyot9ofYIi5PFVB2c56mEOVTGwxycvpJeteZBflMt13e5dFZ9AXCpR6U/exec";
-
   let articleImageData = null;
   let essayImageData = null;
   let currentPromptEn = "";
@@ -486,7 +487,7 @@
   // 呼叫 Apps Script 安全後端（使用 text/plain 避開 CORS 預檢失敗）
   async function callBackend(payload) {
     if (!GAS_WEB_APP_URL || !GAS_WEB_APP_URL.startsWith("https://script.google.com/")) {
-      throw new Error("老師尚未完成後端網址設定（請檢查 GAS_WEB_APP_URL）。");
+      throw new Error("老師尚未完成後端網址設定（請檢查第 12 行的 GAS_WEB_APP_URL）。");
     }
 
     const res = await fetch(GAS_WEB_APP_URL, {
