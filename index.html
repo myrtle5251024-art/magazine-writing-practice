@@ -9,7 +9,6 @@
       --primary: #1e40af;
       --primary-light: #eff6ff;
       --accent: #dc2626;
-      --success: #15803d;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #1e293b;
@@ -23,12 +22,12 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding-bottom: 48px;
+      padding-bottom: 52px;
     }
     header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
-      padding: 18px 16px;
+      padding: 16px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -37,10 +36,6 @@
     .header-inner {
       max-width: 760px;
       margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
     }
     header h1 {
       margin: 0;
@@ -50,21 +45,11 @@
     header p {
       margin: 2px 0 0;
       font-size: 0.8rem;
-      opacity: 0.9;
-    }
-    .btn-config {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      white-space: nowrap;
+      opacity: 0.92;
     }
     main {
       max-width: 760px;
-      margin: 16px auto;
+      margin: 14px auto;
       padding: 0 14px;
     }
     .card {
@@ -74,6 +59,26 @@
       padding: 18px;
       margin-bottom: 16px;
       box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .passcode-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fffbeb;
+      border-color: #fde68a;
+      padding: 12px 16px;
+    }
+    .passcode-card label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #92400e;
+      white-space: nowrap;
+    }
+    .passcode-card input {
+      flex: 1;
+      min-width: 140px;
+      margin: 0;
     }
     .step-badge {
       display: inline-block;
@@ -86,21 +91,30 @@
       margin-bottom: 6px;
     }
     h2 {
-      margin: 0 0 10px;
-      font-size: 1.1rem;
+      margin: 0 0 8px;
+      font-size: 1.08rem;
       color: #0f172a;
     }
     .hint {
       font-size: 0.88rem;
       color: var(--muted);
-      margin: 0 0 12px;
+      margin: 0 0 10px;
     }
-    input[type="file"], textarea, input[type="password"] {
+    .privacy-note {
+      font-size: 0.85rem;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    input[type="file"], input[type="password"], input[type="text"], textarea {
       width: 100%;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.95rem;
+      font-size: 16px; /* 防止 iPhone 點擊輸入框自動放大 */
       font-family: inherit;
       background: #fff;
     }
@@ -124,6 +138,7 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
+      min-height: 46px;
       margin-top: 12px;
       padding: 12px 16px;
       font-size: 1rem;
@@ -139,15 +154,15 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
-    .btn-secondary {
-      background: #0f766e;
-    }
+    .btn-secondary { background: #0f766e; }
+    .btn-reset { background: #475569; }
     .box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
-      margin-top: 10px;
+      margin-top: 8px;
+      white-space: pre-wrap;
     }
     .prompt-en {
       font-size: 1.02rem;
@@ -159,6 +174,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       background: linear-gradient(135deg, #eff6ff, #dbeafe);
       border: 1px solid #bfdbfe;
       border-radius: 12px;
@@ -169,6 +185,7 @@
       font-size: 2rem;
       font-weight: 800;
       color: var(--primary);
+      white-space: nowrap;
     }
     .rubric-item {
       border-bottom: 1px solid var(--border);
@@ -186,21 +203,21 @@
       color: #334155;
       margin-top: 4px;
     }
-    /* 紅字批改樣式 */
     .diff-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: 10px;
       padding: 14px;
       font-size: 1.02rem;
-      line-height: 1.9;
+      line-height: 1.95;
+      white-space: pre-wrap;
     }
     .diff-box del {
       color: #94a3b8;
       text-decoration: line-through;
       margin-right: 3px;
     }
-    .diff-box ins, .diff-box .red-fix {
+    .diff-box ins {
       color: var(--accent);
       font-weight: 700;
       text-decoration: none;
@@ -218,6 +235,11 @@
     .model-card.inter {
       background: #eff6ff;
       border-color: #bfdbfe;
+    }
+    .model-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
     .tag-list {
       display: flex;
@@ -248,44 +270,29 @@
       margin-top: 10px;
       font-size: 0.9rem;
     }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15,23,42,0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 14px;
-      padding: 20px;
-    }
   </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div>
-      <h1>✍️ 高中英文短文寫作 AI 批改室</h1>
-      <p>空英延伸出題 × 學測評分指標 × 紅字批改與範文</p>
-    </div>
-    <button class="btn-config" onclick="openModal()">⚙️ API 設定</button>
+    <h1>✍️ 高中英文短文寫作 AI 批改室</h1>
+    <p>空英延伸出題 × 學測評分指標 × 紅字批改與雙程度範文</p>
   </div>
 </header>
 
 <main>
+  <!-- 班級通關密語（自動記憶在學生手機瀏覽器） -->
+  <section class="card passcode-card">
+    <label for="classPasscode">🔑 班級通關密語</label>
+    <input type="text" id="classPasscode" placeholder="請輸入老師公告的密語（若無設定可留空）" autocomplete="off" />
+  </section>
+
   <!-- Step 1 -->
   <section class="card">
     <span class="step-badge">STEP 1</span>
     <h2>上傳今日《空中英語教室》文章</h2>
-    <p class="hint">可拍照上傳課文頁面，或直接貼上今日文章英文內容（兩者擇一即可）。</p>
+    <p class="hint">可拍照／從相簿選取課文頁面，或直接貼上文章英文內容（擇一即可）。</p>
     <input type="file" id="articleFile" accept="image/*" />
     <img id="articlePreview" class="preview-img" alt="文章預覽" />
     <textarea id="articleText" placeholder="（選填）也可以直接貼上今日文章文字..."></textarea>
@@ -308,8 +315,9 @@
   <section class="card hidden" id="step3Card">
     <span class="step-badge">STEP 3</span>
     <h2>上傳手寫作文照片</h2>
-    <p class="hint">請將寫在紙上的英文短文（約 50–80 字）拍清楚後上傳，AI 將自動辨識並批改。</p>
-    <input type="file" id="essayFile" accept="image/*" capture="environment" />
+    <div class="privacy-note">📸 <strong>隱私提醒</strong>：拍照時請只拍英文段落，勿拍到姓名、班級、座號或學號。</div>
+    <p class="hint">建議在光線充足處垂直拍清楚文字（可選「拍照」或「從相簿選擇」）。</p>
+    <input type="file" id="essayFile" accept="image/*" />
     <img id="essayPreview" class="preview-img" alt="手寫作文預覽" />
     <button class="btn btn-secondary" id="btnGrade" onclick="gradeEssay()">📝 送出 AI 批改與評分</button>
     <div id="step3Status" class="status"></div>
@@ -337,9 +345,9 @@
       <span class="step-badge">STEP 5</span>
       <h2>原稿辨識與紅字批改對照</h2>
       <p class="hint">灰色刪除線為原稿錯誤處，<span style="color:#dc2626;font-weight:700;">紅色字跡</span>為系統批改建議。</p>
-      <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">📄 手寫原稿辨識：</div>
+      <div style="font-weight:700; font-size:0.9rem;">📄 手寫原稿辨識：</div>
       <div class="box" id="originalText" style="margin-bottom:12px;"></div>
-      <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">🖍️ 紅字批改結果：</div>
+      <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">🖍️ 紅字批改結果：</div>
       <div class="diff-box" id="redInkHtml"></div>
     </section>
 
@@ -349,7 +357,8 @@
       <h2>雙程度範文與重點詞彙整理</h2>
 
       <div class="model-card">
-        <h3 style="margin:0 0 6px; color:#166534;">🌱 基礎範文 Elementary Level（約 50 字）</h3>
+        <h3 style="margin:0 0 2px; color:#166534;">🌱 基礎範文 Elementary Level</h3>
+        <div class="model-meta" id="elemWordCount">目標約 50 字</div>
         <p id="elemEssay" style="margin:0 0 10px;"></p>
         <div style="font-size:0.88rem; font-weight:700;">推薦 5 個動詞：</div>
         <div class="tag-list" id="elemVerbs"></div>
@@ -358,68 +367,62 @@
       </div>
 
       <div class="model-card inter">
-        <h3 style="margin:0 0 6px; color:#1e40af;">🚀 進階範文 Intermediate Level（約 80 字）</h3>
+        <h3 style="margin:0 0 2px; color:#1e40af;">🚀 進階範文 Intermediate Level</h3>
+        <div class="model-meta" id="interWordCount">目標約 80 字</div>
         <p id="interEssay" style="margin:0 0 10px;"></p>
         <div style="font-size:0.88rem; font-weight:700;">推薦 5 個動詞：</div>
         <div class="tag-list" id="interVerbs"></div>
         <div style="font-size:0.88rem; font-weight:700; margin-top:8px;">推薦 3 個搭配詞：</div>
         <div class="tag-list" id="interColls"></div>
       </div>
+
+      <button class="btn btn-reset" onclick="resetAll()">🔄 練習下一篇（清空畫面）</button>
     </section>
   </div>
 </main>
 
-<!-- API Key Modal -->
-<div class="modal-backdrop" id="apiModal">
-  <div class="modal">
-    <h2 style="margin-top:0;">⚙️ 設定 Gemini API Key</h2>
-    <p class="hint">金鑰僅儲存在您目前的瀏覽器中，不會上傳至 GitHub 或任何第三方伺服器。</p>
-    <input type="password" id="apiKeyInput" placeholder="請貼上 AIzaSy... 開頭的金鑰" />
-    <button class="btn" onclick="saveApiKey()">儲存金鑰</button>
-    <button class="btn" style="background:#64748b;" onclick="closeModal()">關閉</button>
-  </div>
-</div>
-
 <script>
   // =========================================================================
-  // 【安全提醒】
-  // 1. 若要發布到公開的 GitHub Pages，請保持下方 DEFAULT_API_KEY 為空字串 ""，
-  //    改由網頁右上角「⚙️ API 設定」輸入金鑰，避免金鑰外洩被 Google 停用！
-  // 2. 若僅貼在非公開的 Google 協作平台測試，才可將金鑰貼在下方第 295 行引號內。
+  // 【只要改這一行！】請把 Google Apps Script 部署後的 /exec 網址貼在引號內
+  // 此網址不含您的 API Key，可以安心上傳到公開的 GitHub！
   // =========================================================================
-  const DEFAULT_API_KEY = ""; // <-- (第 295 行) 上傳 GitHub 請維持空白！
-  const MODEL_NAME = "gemini-2.5-flash";
+  const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwy-pks5g1sqyot9ofYIi5PFVB2c56mEOVTGwxycvpJeteZBflMt13e5dFZ9AXCpR6U/exec";
 
   let articleImageData = null;
   let essayImageData = null;
   let currentPromptEn = "";
   let currentPromptZh = "";
 
-  function getApiKey() {
-    return localStorage.getItem("GEMINI_API_KEY") || DEFAULT_API_KEY;
+  // 自動記憶學生輸入過的班級密語
+  const passcodeInput = document.getElementById("classPasscode");
+  passcodeInput.value = localStorage.getItem("CLASS_PASSCODE") || "";
+  passcodeInput.addEventListener("input", () => {
+    localStorage.setItem("CLASS_PASSCODE", passcodeInput.value.trim());
+  });
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function openModal() {
-    document.getElementById("apiKeyInput").value = getApiKey();
-    document.getElementById("apiModal").classList.add("open");
+  // 安全渲染紅字批改：僅放行 <del> 與 <ins> 標籤，防止異常符號破版
+  function renderSafeRedInk(raw) {
+    return escapeHtml(raw)
+      .replace(/&lt;del&gt;/gi, "<del>")
+      .replace(/&lt;\/del&gt;/gi, "</del>")
+      .replace(/&lt;ins&gt;/gi, "<ins>")
+      .replace(/&lt;\/ins&gt;/gi, "</ins>");
   }
 
-  function closeModal() {
-    document.getElementById("apiModal").classList.remove("open");
+  function countWords(str) {
+    const m = String(str || "").trim().match(/[A-Za-z0-9'-]+/g);
+    return m ? m.length : 0;
   }
 
-  function saveApiKey() {
-    const val = document.getElementById("apiKeyInput").value.trim();
-    if (!val) {
-      localStorage.removeItem("GEMINI_API_KEY");
-    } else {
-      localStorage.setItem("GEMINI_API_KEY", val);
-    }
-    closeModal();
-    alert("API Key 已儲存於此裝置！");
-  }
-
-  // 自動壓縮圖片避免手機照片過大導致失敗
   function compressImage(file, maxSide = 1280) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -444,10 +447,10 @@
             base64: dataUrl.split(",")[1]
           });
         };
-        img.onerror = reject;
+        img.onerror = () => reject(new Error("無法讀取圖片，請改拍 JPG 或 PNG 格式。"));
         img.src = e.target.result;
       };
-      reader.onerror = reject;
+      reader.onerror = () => reject(new Error("讀取檔案失敗，請重試。"));
       reader.readAsDataURL(file);
     });
   }
@@ -455,49 +458,64 @@
   document.getElementById("articleFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    articleImageData = await compressImage(file);
-    const img = document.getElementById("articlePreview");
-    img.src = articleImageData.dataUrl;
-    img.style.display = "block";
+    try {
+      articleImageData = await compressImage(file);
+      const img = document.getElementById("articlePreview");
+      img.src = articleImageData.dataUrl;
+      img.style.display = "block";
+    } catch (err) {
+      alert(err.message);
+      e.target.value = "";
+    }
   });
 
   document.getElementById("essayFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    essayImageData = await compressImage(file);
-    const img = document.getElementById("essayPreview");
-    img.src = essayImageData.dataUrl;
-    img.style.display = "block";
+    try {
+      essayImageData = await compressImage(file);
+      const img = document.getElementById("essayPreview");
+      img.src = essayImageData.dataUrl;
+      img.style.display = "block";
+    } catch (err) {
+      alert(err.message);
+      e.target.value = "";
+    }
   });
 
-  async function callGemini(parts) {
-    const apiKey = getApiKey();
-    if (!apiKey) {
-      openModal();
-      throw new Error("請先點擊右上角「⚙️ API 設定」輸入您的 Gemini API Key。");
+  // 呼叫 Apps Script 安全後端（使用 text/plain 避開 CORS 預檢失敗）
+  async function callBackend(payload) {
+    if (!GAS_WEB_APP_URL || !GAS_WEB_APP_URL.startsWith("https://script.google.com/")) {
+      throw new Error("老師尚未完成後端網址設定（請檢查 GAS_WEB_APP_URL）。");
     }
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
+
+    const res = await fetch(GAS_WEB_APP_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.4
-        }
-      })
+        ...payload,
+        passcode: passcodeInput.value.trim()
+      }),
+      redirect: "follow"
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error?.message || "API 呼叫失敗，請檢查金鑰與網路。");
+
+    const rawText = await res.text();
+    let json;
+    try {
+      json = JSON.parse(rawText);
+    } catch (e) {
+      throw new Error("連線回傳異常：請確認老師的 Apps Script 部署權限已設為「所有人」，且網址正確。");
     }
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) throw new Error("AI 未回傳有效內容，請再試一次。");
-    return JSON.parse(rawText);
+
+    if (!json.ok) {
+      if (json.code === "AUTH_FAILED") {
+        passcodeInput.focus();
+      }
+      throw new Error(json.error || "批改失敗，請稍後再試。");
+    }
+    return json.data;
   }
 
-  // Step 1 -> Step 2: 出題
   async function generatePrompt() {
     const text = document.getElementById("articleText").value.trim();
     const errEl = document.getElementById("step1Error");
@@ -512,22 +530,17 @@
     }
 
     btn.disabled = true;
-    statusEl.textContent = "⏳ 正在分析文章並設計高中短文題目...";
+    statusEl.textContent = "⏳ 正在分析文章並設計高中短文題目（約 5–15 秒）...";
 
     try {
-      const instruction = `你是一位台灣高中英文老師。請根據提供的《空中英語教室》文章內容，結合台灣高中生的日常生活經驗，參考全民英檢中級寫作與大學學測英文作文題型，設計「1 篇 1 段、字數約 50 至 80 字」的英文短文寫作題目。
-請務必回傳純 JSON，格式如下：
-{
-  "prompt_en": "英文寫作題目（清楚說明寫作任務、對象或情境，並註明 Write one paragraph of about 50–80 words.）",
-  "prompt_zh": "繁體中文題目解說與寫作架構引導（3-4句，幫助高中生抓到切題方向）"
-}`;
-      const parts = [{ text: instruction }];
-      if (text) parts.push({ text: `文章內容：\n${text}` });
-      if (articleImageData) {
-        parts.push({ inlineData: { mimeType: articleImageData.mimeType, data: articleImageData.base64 } });
-      }
+      const result = await callBackend({
+        action: "generatePrompt",
+        articleText: text,
+        articleImage: articleImageData
+          ? { mimeType: articleImageData.mimeType, base64: articleImageData.base64 }
+          : null
+      });
 
-      const result = await callGemini(parts);
       currentPromptEn = result.prompt_en;
       currentPromptZh = result.prompt_zh;
 
@@ -535,7 +548,8 @@
       document.getElementById("promptZh").textContent = currentPromptZh;
       document.getElementById("step2Card").classList.remove("hidden");
       document.getElementById("step3Card").classList.remove("hidden");
-      statusEl.textContent = "✅ 題目已生成！請作答並於下方上傳手寫照片。";
+      statusEl.textContent = "✅ 題目已生成！請完成寫作後於下方上傳手寫照片。";
+      document.getElementById("step2Card").scrollIntoView({ behavior: "smooth" });
     } catch (err) {
       errEl.textContent = err.message;
       errEl.classList.remove("hidden");
@@ -545,7 +559,6 @@
     }
   }
 
-  // Step 3 -> Step 4, 5, 6: 辨識、評分、紅字批改、雙範文
   async function gradeEssay() {
     const errEl = document.getElementById("step3Error");
     const statusEl = document.getElementById("step3Status");
@@ -553,89 +566,51 @@
     errEl.classList.add("hidden");
 
     if (!essayImageData) {
-      errEl.textContent = "請先拍照或選擇您的手寫作文圖片。";
+      errEl.textContent = "請先拍照或從相簿選取手寫作文照片。";
       errEl.classList.remove("hidden");
       return;
     }
 
     btn.disabled = true;
-    statusEl.textContent = "⏳ AI 老師正在辨識手寫稿、依大考中心指標評分與批改中（約需 10-20 秒）...";
+    statusEl.textContent = "⏳ AI 老師正在辨識手寫稿、評分與紅字批改中（約 10–25 秒）...";
 
     try {
-      const instruction = `你是一位專業的台灣高中英文閱卷老師。請辨識圖片中學生手寫的英文短文，並針對以下題目進行評分、紅字批改與撰寫雙程度範文。
+      const result = await callBackend({
+        action: "gradeEssay",
+        promptEn: currentPromptEn,
+        promptZh: currentPromptZh,
+        essayImage: { mimeType: essayImageData.mimeType, base64: essayImageData.base64 }
+      });
 
-【寫作題目】
-${currentPromptEn}
-（中文說明：${currentPromptZh}）
-
-【評分標準：依大考中心學測英文作文分項式評分指標，等比例換算為滿分 10 分】
-1. 內容 (滿分 2.5 分)：優 2.5-2.0 / 可 1.5 / 差 1.0-0.5 / 劣 0（凡文不對題或沒寫者，其他各項均以 0 分計算）
-2. 組織 (滿分 2.5 分)：優 2.5-2.0 / 可 1.5 / 差 1.0-0.5 / 劣 0
-3. 文法、句構 (滿分 2.0 分)：優 2.0 / 可 1.5 / 差 1.0-0.5 / 劣 0
-4. 字彙、拼字 (滿分 2.0 分)：優 2.0 / 可 1.5 / 差 1.0-0.5 / 劣 0
-5. 體例 (滿分 1.0 分)：優 1.0 / 可 0.5 / 差 0
-分數請以 0.5 為最小單位給分，總分為五項加總（滿分 10 分）。
-
-請嚴格回傳純 JSON，格式如下：
-{
-  "original_text": "完整辨識出的學生手寫英文原稿",
-  "red_ink_html": "在原稿基礎上進行批改的 HTML 字串：需要刪除或修正的原字用 <del>原字</del> 包裹，修正或補充的字用 <ins>修正字</ins> 包裹，其餘正確文字保持原樣",
-  "total_score": 8.0,
-  "overall_level": "一句簡短總評（例如：表現優良，切題且文法大致正確）",
-  "rubric": [
-    { "name": "內容", "score": 2.0, "max": 2.5, "comment": "繁體中文給分說明" },
-    { "name": "組織", "score": 2.0, "max": 2.5, "comment": "繁體中文給分說明" },
-    { "name": "文法、句構", "score": 1.5, "max": 2.0, "comment": "繁體中文給分說明" },
-    { "name": "字彙、拼字", "score": 1.5, "max": 2.0, "comment": "繁體中文給分說明" },
-    { "name": "體例", "score": 1.0, "max": 1.0, "comment": "繁體中文給分說明" }
-  ],
-  "elementary_model": {
-    "essay": "約 50 字的 Elementary level 單段英文範文",
-    "verbs": ["verb1 (中文)", "verb2 (中文)", "verb3 (中文)", "verb4 (中文)", "verb5 (中文)"],
-    "collocations": ["collocation 1 (中文)", "collocation 2 (中文)", "collocation 3 (中文)"]
-  },
-  "intermediate_model": {
-    "essay": "約 80 字的 Intermediate level 單段英文範文",
-    "verbs": ["verb1 (中文)", "verb2 (中文)", "verb3 (中文)", "verb4 (中文)", "verb5 (中文)"],
-    "collocations": ["collocation 1 (中文)", "collocation 2 (中文)", "collocation 3 (中文)"]
-  }
-}`;
-
-      const parts = [
-        { text: instruction },
-        { inlineData: { mimeType: essayImageData.mimeType, data: essayImageData.base64 } }
-      ];
-
-      const result = await callGemini(parts);
-
-      // Step 4 渲染
       document.getElementById("totalScore").textContent = result.total_score;
       document.getElementById("overallLevel").textContent = result.overall_level;
-      document.getElementById("rubricList").innerHTML = result.rubric.map(item => `
+      document.getElementById("rubricList").innerHTML = (result.rubric || []).map(item => `
         <div class="rubric-item">
           <div class="rubric-head">
-            <span>${item.name}</span>
-            <span style="color:#1e40af;">${item.score} / ${item.max} 分</span>
+            <span>${escapeHtml(item.name)}</span>
+            <span style="color:#1e40af;">${escapeHtml(item.score)} / ${escapeHtml(item.max)} 分</span>
           </div>
-          <div class="rubric-comment">${item.comment}</div>
+          <div class="rubric-comment">${escapeHtml(item.comment)}</div>
         </div>
       `).join("");
 
-      // Step 5 渲染
       document.getElementById("originalText").textContent = result.original_text;
-      document.getElementById("redInkHtml").innerHTML = result.red_ink_html;
+      document.getElementById("redInkHtml").innerHTML = renderSafeRedInk(result.red_ink_html);
 
-      // Step 6 渲染
-      document.getElementById("elemEssay").textContent = result.elementary_model.essay;
-      document.getElementById("elemVerbs").innerHTML = result.elementary_model.verbs.map(v => `<span class="tag">${v}</span>`).join("");
-      document.getElementById("elemColls").innerHTML = result.elementary_model.collocations.map(c => `<span class="tag">${c}</span>`).join("");
+      const elem = result.elementary_model || { essay: "", verbs: [], collocations: [] };
+      document.getElementById("elemEssay").textContent = elem.essay;
+      document.getElementById("elemWordCount").textContent = `目標約 50 字（實際 ${countWords(elem.essay)} 字）`;
+      document.getElementById("elemVerbs").innerHTML = (elem.verbs || []).map(v => `<span class="tag">${escapeHtml(v)}</span>`).join("");
+      document.getElementById("elemColls").innerHTML = (elem.collocations || []).map(c => `<span class="tag">${escapeHtml(c)}</span>`).join("");
 
-      document.getElementById("interEssay").textContent = result.intermediate_model.essay;
-      document.getElementById("interVerbs").innerHTML = result.intermediate_model.verbs.map(v => `<span class="tag">${v}</span>`).join("");
-      document.getElementById("interColls").innerHTML = result.intermediate_model.collocations.map(c => `<span class="tag">${c}</span>`).join("");
+      const inter = result.intermediate_model || { essay: "", verbs: [], collocations: [] };
+      document.getElementById("interEssay").textContent = inter.essay;
+      document.getElementById("interWordCount").textContent = `目標約 80 字（實際 ${countWords(inter.essay)} 字）`;
+      document.getElementById("interVerbs").innerHTML = (inter.verbs || []).map(v => `<span class="tag">${escapeHtml(v)}</span>`).join("");
+      document.getElementById("interColls").innerHTML = (inter.collocations || []).map(c => `<span class="tag">${escapeHtml(c)}</span>`).join("");
 
       document.getElementById("resultArea").classList.remove("hidden");
-      statusEl.textContent = "✅ 批改完成！請往下檢視評分與範文。";
+      statusEl.textContent = "✅ 批改完成！請往下檢視評分與雙程度範文。";
       document.getElementById("resultArea").scrollIntoView({ behavior: "smooth" });
     } catch (err) {
       errEl.textContent = err.message;
@@ -644,6 +619,26 @@ ${currentPromptEn}
     } finally {
       btn.disabled = false;
     }
+  }
+
+  function resetAll() {
+    articleImageData = null;
+    essayImageData = null;
+    currentPromptEn = "";
+    currentPromptZh = "";
+    document.getElementById("articleFile").value = "";
+    document.getElementById("essayFile").value = "";
+    document.getElementById("articleText").value = "";
+    document.getElementById("articlePreview").style.display = "none";
+    document.getElementById("essayPreview").style.display = "none";
+    document.getElementById("step1Status").textContent = "";
+    document.getElementById("step3Status").textContent = "";
+    document.getElementById("step1Error").classList.add("hidden");
+    document.getElementById("step3Error").classList.add("hidden");
+    document.getElementById("step2Card").classList.add("hidden");
+    document.getElementById("step3Card").classList.add("hidden");
+    document.getElementById("resultArea").classList.add("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 </script>
 </body>
